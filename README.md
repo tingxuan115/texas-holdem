@@ -1,2 +1,5 @@
-# nocturne-holdem
-夜航牌室 · 2–10 席无限注德州扑克，支持电脑练习与同机聚会。
+# 德州扑克
+
+2–10 席无限注德州扑克，支持单人练习、同机聚会和电脑观战。
+
+[进入牌桌](https://tingxuan115.github.io/texas-holdem/)

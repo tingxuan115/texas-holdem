@@ -1,0 +1,13 @@
+SIL OPEN FONT LICENSE Version 1.1 — Attribution Notice
+
+This project embeds subsetted WOFF2 webfonts derived exclusively from
+SIL Open Font License 1.1 typefaces:
+
+1. Cinzel — Copyright 2012 The Cinzel Project Authors (Natanael Gama / Ndiscovered).
+   https://github.com/google/fonts/tree/main/ofl/cinzel
+
+2. Noto Serif SC (Source Han Serif SC) — Copyright 2014-2024 Adobe & Google LLC.
+   https://github.com/notofonts/noto-cjk
+
+All embedded fonts are distributed under the SIL Open Font License 1.1:
+https://openfontlicense.org/
