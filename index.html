@@ -323,13 +323,17 @@ button:not(:disabled):active { translate:0 1px; }
   #sheet[data-view="result"] .result-spread:has(.revealed-hands) {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;}
   .show-cards .card {--cw:clamp(35px,5vw,48px);}
 }
-.payout-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;}
-.payout-table th,.payout-table td {padding:6px 3px;text-align:left;vertical-align:top;overflow-wrap:anywhere;}
+.payout-table {width:100%;border-collapse:collapse;font-size:14px;line-height:1.4;}
+.payout-table th,.payout-table td {padding:7px 0;text-align:left;vertical-align:baseline;overflow-wrap:anywhere;}
 .payout-table thead th {font-size:12px;color:var(--print-soft);font-weight:500;border-bottom:1px solid var(--line);}
 .payout-table tbody+tbody {border-top:1px solid #7c847831;}
-.payout-table th:nth-child(1) {width:35%;}.payout-table th:nth-child(2) {width:24%;text-align:right;}
-.payout-table thead th:last-child,.payout-table .recipient {padding-left:6%;}.payout-table .amount {text-align:right;font:650 19px/1.2 var(--digits);}
-.payout-table small {display:block;font-size:11px;color:var(--print-soft);font-weight:500;}.payout-table tbody th {font-weight:600;}
+.payout-table thead th:first-child {width:35%;}
+.payout-table thead th:nth-child(2) {width:24%;text-align:right;}
+.payout-table thead th:last-child,.payout-table .recipient {padding-left:clamp(12px,3vw,20px);}
+.payout-table .amount {text-align:right;white-space:nowrap;font:650 19px/1.2 var(--digits);font-variant-numeric:tabular-nums;}
+.payout-table tbody th {font-weight:600;}
+.payout-table tbody th:not([rowspan="1"]) {vertical-align:middle;}
+.payout-table small {display:block;font-size:11px;color:var(--print-soft);font-weight:500;}
 .settlement-board { justify-content:flex-start; margin-bottom:13px; }.settlement-board .card { --cw:clamp(30px,9vw,48px); }
 #message { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#243334; color:var(--ink); border:1px solid var(--line); padding:9px 16px; z-index:8; }
 #message:empty { display:none; }
