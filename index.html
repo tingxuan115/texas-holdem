@@ -328,7 +328,7 @@ button:not(:disabled):active { translate:0 1px; }
 .sheet-head,.sheet-foot { flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative; padding:8px 22px; }
 .sheet-head::after,.sheet-foot::before { content:""; pointer-events:none; position:absolute; left:20px; right:20px; height:1px; color:var(--hairline); background:var(--rule); }
 .sheet-head::after { bottom:0; }.sheet-foot::before { top:0; }
-#sheet:is([data-view="setup"],[data-view="result"]) .sheet-head::before {content:"";position:absolute;right:68px;top:0;bottom:1px;width:74px;background:var(--poster-pic) center / contain no-repeat;pointer-events:none;}
+#sheet[data-view="result"] .sheet-head::before {content:"";position:absolute;right:68px;top:0;bottom:1px;width:74px;background:var(--poster-pic) center / contain no-repeat;pointer-events:none;}
 .sheet-head h2 { margin:0; font-size:26px; font-weight:750; letter-spacing:-.025em; }.sheet-head::after {height:2px;color:var(--brass);background:currentColor;}
 .close { color:var(--print-soft); }
 .sheet-body { min-height:0; overflow:auto; overscroll-behavior:contain; padding:13px 22px 18px; scrollbar-width:thin; scrollbar-color:#8c815f transparent; }
