@@ -162,7 +162,7 @@ button:not(:disabled):active { translate:0 1px; }
 .seat-cap b { font-size:clamp(12px,2.9cqw,16px); line-height:1.15; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .seat-cap > i { position:absolute; top:-6px; color:#172429; background:#ecd4a4; padding:1px 3px; font:600 9px/1.1 var(--digits); }
 .place strong { font:600 clamp(14px,3.7cqw,21px)/1 var(--digits); color:var(--print); }
-.place small { display:flex; gap:2px; align-items:center; justify-content:center; min-width:0; max-width:100%; height:1.16em; overflow:hidden; white-space:nowrap; color:#d0be9f; font-size:clamp(9px,2.35cqw,12px); }
+.place small { display:flex; gap:2px; align-items:center; justify-content:center; min-width:0; max-width:100%; height:16px; overflow:hidden; white-space:nowrap; color:#d0be9f; font-size:clamp(9px,2.35cqw,12px); }
 .place small .chip-art { width:1.25em; height:1em; flex:none; }
 .place.acting strong,.place.acting small { color:#fff0d3; }
 .place.folded { opacity:.75; }.place.out { opacity:.52; }
@@ -175,25 +175,26 @@ button:not(:disabled):active { translate:0 1px; }
 .tabled-hand .card-ink use:last-child {transform:translate(-5px,-6px) scale(1.1);}
 .reveal-back {position:absolute;inset:0;pointer-events:none;background:var(--card-back) center / 100% 100% no-repeat;}
 .pot-winner::before {background-color:#45392e;border-top:1px solid var(--brass);border-bottom:2px solid var(--copper);}
-.place.pot-winner small {color:#ffb783;font-weight:650;height:16px;}
+.place.pot-winner small {color:#ffb783;font-weight:650;}
 .winner-seal {width:16px;height:16px;flex:none;}
 .winner-flourish {position:absolute;left:-8%;top:15%;width:116%;height:75%;pointer-events:none;overflow:visible;}
-.is-showdown .center {display:grid;justify-items:center;gap:3px;}
-.is-showdown .center .board {grid-row:1;}
-.is-showdown .center .pot {position:static;transform:none;grid-row:2;gap:4px;}
+.is-showdown .center .pot {bottom:calc(100% + 2px);gap:4px;}
 .is-showdown .pot strong {font-size:clamp(17px,4.7cqw,25px);}
 .is-showdown .pot>span {font-size:11px;}
 .is-showdown .pot .chip-art {width:19px;height:15px;}
 .is-showdown .center .street {display:none;}
-.last-event { min-height:25px; padding:3px 4px; text-align:center; color:var(--muted); font-size:12px; }
+.last-event { min-height:25px; padding-inline:4px; align-content:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; color:var(--muted); font-size:12px; line-height:16px; }
 .rack {
   grid-area:rack; background:#15191d var(--ink-stock) center / 150px repeat; min-width:0; max-width:1080px; width:100%; margin:0 auto; padding:12px clamp(12px,2.5vw,35px);
   display:flex; flex-direction:column; justify-content:center; gap:12px; border-top:2px solid var(--brass);
 }
 .hand-strip { display:flex; align-items:center; justify-content:center; gap:20px; }
 .hole {gap:4px;align-items:center;}.hole .card,.seat-detail .card { --cw:clamp(39px,7.1vmin,65px); }
-.hand-info { min-width:0; max-width:58%; overflow-wrap:anywhere; }
-.hand-info span,.hand-info small { color:var(--muted); font-size:12px; }
+.hand-info { min-width:0; flex:1; }
+.hand-info > span,.hand-info h2 {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hand-info span,.hand-info small { color:var(--muted); font-size:12px; line-height:16px; }
+.hand-detail {display:flex;align-items:center;min-height:16px;}
+.hand-detail.pass-play {min-height:32px;}
 .hand-info h2 { font-size:clamp(18px,2.1vw,26px); line-height:1.2; margin:4px 0; }
 .hide-hand { min-height:32px; padding:3px 7px; margin-left:4px; font-size:12px; color:#e8a181; text-decoration:underline; text-underline-offset:3px; }
 .controls { display:flex; gap:8px; justify-content:center; }
@@ -227,7 +228,7 @@ button:not(:disabled):active { translate:0 1px; }
   .place.vacant {width:calc(100% - 12px);align-self:center;}
   .place.vacant[data-bank="2"] {width:100%;min-height:40px;padding:0;z-index:1;writing-mode:vertical-rl;letter-spacing:.12em;display:grid;place-items:center;}
   .place.vacant[data-bank="2"]::before {inset:0 2px;border:0;}
-  .last-event {padding-block:2px;min-height:24px;align-self:end;}
+  .last-event {min-height:24px;align-self:end;}
   .place strong {font-size:clamp(19px,5.5cqw,26px);}
   .seat-cap b {font-size:clamp(12px,3.5cqw,16px);}
   .center .pot {bottom:calc(100% + 9px);}.center .street {top:calc(100% + 7px);}
@@ -256,6 +257,9 @@ button:not(:disabled):active { translate:0 1px; }
     grid-template-rows:auto minmax(0,1fr); column-gap:clamp(6px,1.5vw,23px); padding-inline:max(12px,var(--left)) max(12px,var(--right)); }
   .stage { max-height:630px; }.card { --cw:clamp(30px,min(7.7cqw,15cqh),78px); }
   .board .card {--cw:clamp(24px,min(6.5cqw,12.6cqh),66px);}
+  /* Keep revealed pairs in the gap between the seats and the centered board. */
+  .tabled-hand .card {--cw:clamp(16px,min(5cqw,8.5cqh,calc(18cqh - 36px)),40px);}
+  .is-showdown .pot strong {font-size:clamp(16px,4.8cqh,25px);}
   .place[data-row="top"] .tabled-hand,.place[data-row="bottom"] .tabled-hand {left:50%;transform:translateX(-50%);}
   .place[data-row="top"] .tabled-hand {top:calc(100% + 3px);}
   .place[data-row="bottom"] .tabled-hand {bottom:calc(100% + 8px);}
@@ -265,22 +269,23 @@ button:not(:disabled):active { translate:0 1px; }
   .stage[data-capacity="2"] .place .tabled-hand {left:50%;right:auto;top:auto;bottom:calc(100% + 8px);transform:translateX(-50%);}
   .place { left:var(--xl); top:var(--yl); width:clamp(66px,14.5cqw,125px); }
   .rack { align-self:center; max-height:100%; padding:clamp(12px,2vw,24px); gap:16px; border-top:0; border-left:2px solid var(--brass); }
-  .hand-strip { flex-direction:column; gap:10px; }.hand-info { text-align:center; max-width:100%; }
-  .controls { display:grid; grid-template-columns:1fr; }
+  .hand-strip { flex-direction:column; gap:10px; }.hand-info { text-align:center; width:100%;flex:auto; }
+  .hand-detail {justify-content:center;}
+  .controls { display:grid; grid-template-columns:1fr;grid-template-rows:repeat(2,46px); }
   .controls:has(.fold) { grid-template-columns:1fr 1fr; }
-  .controls:empty {min-height:100px;}
   .controls .call { grid-row:1; grid-column:1/-1; }.controls .fold,.controls .gold { grid-row:2; }
 }
 @media (orientation:landscape) and (max-height:480px) {
   .table-head { min-height:39px; padding-block:0; }.table-head button { min-height:37px; }
   .rack { gap:9px; }.hand-strip { gap:7px; }.place { min-height:42px; padding-block:3px; gap:1px; }
-  .place small { font-size:10px; }.place strong { font-size:15px; }.seat-cap b { font-size:12px; }
+  .place small { height:14px; font-size:10px; }.winner-seal {width:14px;height:14px;}
+  .place strong { font-size:15px; }.seat-cap b { font-size:12px; }
   .last-event { min-height:19px; }.stage-wrap { padding-top:0; }.hole .card { --cw:46px; }
 }
 @media (orientation:landscape) and (max-height:365px) {
   :is(.place,.map-seat)[data-row="top"] { top:10%; }:is(.place,.map-seat)[data-row="bottom"] { top:90%; }
+  .tabled-hand .card {--cw:clamp(18px,min(5cqw,7.8cqh),40px);}
   .center .pot { bottom:calc(100% + 5px); }.center .street {top:calc(100% + 4px);}
-  .is-showdown .center {top:49%;gap:1px;}
   .is-showdown .pot strong {font-size:16px;}
 }
 @media (max-width:355px) {
@@ -1100,11 +1105,6 @@ button:not(:disabled):active { translate:0 1px; }
       <span class="seat-cap">${roleOf(i)?`<i>${roleOf(i)}</i>`:''}<b>${esc(p.name)}</b></span>
       <strong>${num(p.stack)}</strong><small>${won?HoldemArt.winnerSeal():bet?HoldemArt.chips(p.bet>game.bigBlind?3:1):''}${esc(amount)}</small>${pair}</button>`;
   }
-  function resultTitle(winners){
-    const [first]=winners;
-    if(winners.size===1)return game.players[first].name+' 赢得底池';
-    return winners.size?'多人分池':'本手结束';
-  }
   function adviceFor(view){
     if(!assist || opening || document.hidden || game.street==='complete' || view.seat!==game.turn ||
        game.players[game.turn]?.kind!=='human' || visibleSeat()!==game.turn)return null;
@@ -1123,7 +1123,8 @@ button:not(:disabled):active { translate:0 1px; }
     const humanTurn=current?.kind==='human', gated=humanTurn && seat<0;
     const v=E.observe(game,seat), final=matchFinished();
     const winners=new Set(game.result?.pots.flatMap(p=>p.winners));
-    const won=final?game.players.find(p=>p.stack>0).name+' 赢得本桌':complete?resultTitle(winners):'';
+    const [firstWinner]=winners;
+    const winner=final?game.players.find(p=>p.stack>0):winners.size===1?game.players[firstWinner]:null;
     const newHand=layoutHand!==String(game.hand), revealedFrom=newHand?0:boardCount;
     layoutHand=String(game.hand);boardCount=game.board.length;
     const totalPot=complete?game.result.pots.reduce((a,p)=>a+p.amount,0):v.pot;
@@ -1155,8 +1156,8 @@ button:not(:disabled):active { translate:0 1px; }
     if(canShow)privateCards=mine.hole.map(c=>card(c,'hand-card')).join('');
     else privateCards='<span class="card back"></span><span class="card back"></span>';
     const label=final?'本桌结束':complete?'本手结束':gated?'请传给':humanTurn?'轮到你行动':current.name+' 思考中';
-    const title=complete?won:gated?current.name:humanTurn?current.name:mine?mine.name:'观战席';
-    const sub=canShow&&!complete?'筹码 '+num(mine.stack):'';
+    const title=complete?(winner?.name??'多人分池'):gated?current.name:humanTurn?current.name:mine?mine.name:'观战席';
+    const sub=complete?(final?'赢得本桌':winner?'赢得底池':''):canShow?'筹码 '+num(mine.stack):'';
     const capacity=game.capacity,places=tableLayout(capacity,game.players.length);
     table.classList.toggle('is-opening',!!opening);
     table.classList.toggle('is-showdown',!!game.result?.showdown);
@@ -1168,7 +1169,7 @@ button:not(:disabled):active { translate:0 1px; }
         <div class="center"><div class="pot"><span>底池</span>${chip()}<strong>${num(totalPot)}</strong></div>
           <div class="board">${board}</div><div class="street">${E.streetNames[game.street]}</div></div>
         ${stamp}</div>${places.map(place=>seatMarkup(place,v,winners)).join('')}</div><div class="last-event" aria-live="polite">${esc(summary)}</div></div>
-      <aside class="rack" ${opening?'inert':''}><div class="hand-strip"><div class="hole${canShow && (newHand || revealing)?' peek-in':''}">${privateCards}</div><div class="hand-info"><span>${esc(label)}</span><h2>${esc(title)}</h2><small>${esc(sub)}</small>${humanTurn&&!gated&&humanSeats().length>1?btn('hide','盖牌','hide-hand'):''}</div></div>
+      <aside class="rack" ${opening?'inert':''}><div class="hand-strip"><div class="hole${canShow && (newHand || revealing)?' peek-in':''}">${privateCards}</div><div class="hand-info"><span>${esc(label)}</span><h2>${esc(title)}</h2><div class="hand-detail${humanSeats().length>1?' pass-play':''}"><small>${esc(sub)}</small>${humanTurn&&!gated&&humanSeats().length>1?btn('hide','盖牌','hide-hand'):''}</div></div></div>
       <div class="controls">${controls}</div></aside>`;
     if(opening)table.querySelectorAll('.place[data-act]').forEach(p=>p.inert=true);
     if(!opening && !sheet.open && !document.hidden && !pageAway){
